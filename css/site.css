@@ -344,3 +344,27 @@ html:active-view-transition-type(back) .hero > .sheet:first-child { view-transit
 ::view-transition-new(card-faultwise), ::view-transition-new(card-consulting) { animation: .4s ease-out .14s both vt-fade-in; }
 /* The demo's button row keeps the same height whether it shows the big button or the small link */
 .demo-actions { min-height: 36px; }
+
+/* =====================================================================
+   Custom CRM page
+   ===================================================================== */
+.page-crm { --c1: #1a8a7a; --c2: #2f6fd6; --c3: #e8603c; --hl: rgba(26, 138, 122, .3); }
+.crm-body { background: var(--soft); line-height: 0; }
+.crm-body img { width: 100%; height: auto; display: block; transition: opacity .25s ease; }
+.crm-body img.swap { opacity: 0; }
+.crm .tabs { flex-wrap: wrap; }
+.crm-caption { margin-top: 14px; }
+@media (max-width: 640px) { .crm .panel-title { flex-basis: 100%; } }
+.next a[href="crm.html"] { view-transition-name: card-crm; }
+.page-crm .hero > .sheet:first-child { view-transition-name: card-crm; }
+::view-transition-old(card-crm) { animation: .3s ease both vt-fade-out; }
+::view-transition-new(card-crm) { animation: .45s ease .1s both vt-fade-in; }
+html:active-view-transition-type(back) .next a[href="crm.html"] { view-transition-name: none; }
+/* Third service card on About spans the row */
+.next a:nth-child(3):last-child { grid-column: 1 / -1; }
+/* Four tabs: on phones the menu scrolls sideways instead of being cut off */
+@media (max-width: 560px) {
+  .tabs-nav { overflow-x: auto; white-space: nowrap; scrollbar-width: none; max-width: 100%; }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .top-right { min-width: 0; }
+}

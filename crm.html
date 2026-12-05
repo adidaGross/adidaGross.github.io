@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adi Gorsky · Custom CRM</title>
+  <meta name="description" content="Custom CRMs built around how your business already works: customers, scheduling, payments and messages in one place, with the routine work automated.">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    // Browsers without cross-page transitions (or a page opened as a local file) get a simple fade instead
+    if (!("onpagereveal" in window) || location.protocol === "file:") document.documentElement.classList.add("fx-fallback");
+    // Back and forward buttons get a plain fade; only a click on a card grows it into the page
+    const markBack = (type, e) => { if (e.viewTransition && type === "traverse") e.viewTransition.types.add("back"); };
+    addEventListener("pageswap", (e) => markBack(e.activation && e.activation.navigationType, e));
+    addEventListener("pagereveal", (e) => markBack(window.navigation && navigation.activation && navigation.activation.navigationType, e));
+  </script>
+  <link rel="icon" href="img/faultwise-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-crm">
+  <div class="bg" aria-hidden="true"><div class="bg-layer"><span></span><span></span><span></span></div></div>
+  <header class="top">
+    <div class="top-inner">
+      <a class="name" href="index.html">Adi Gorsky</a>
+      <div class="top-right">
+        <nav class="tabs-nav" aria-label="Pages">
+          <a href="index.html">About</a>
+          <a href="faultwise.html">Automation with Faultwise</a>
+          <a href="consulting.html">Consulting</a>
+          <a href="crm.html" aria-current="page">Custom CRM</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="sheet">
+        <h1>Running your <span class="mark">business</span> shouldn’t be a second job.</h1>
+        <p class="opening">Customers in a spreadsheet, bookings in a calendar, payments in a bank app, and reminders typed into WhatsApp one by one. Most businesses end up gluing tools together, and the glue is you.</p>
+        <p>I build custom CRMs around the way a business already works: one place for customers, scheduling, payments and messages, with the routine work running on its own. Not a generic tool you bend yourself around, but a system made for your business that grows with it.</p>
+        <p>The screens below are one example, a system that runs every day at a small service business, shown here with demo data.</p>
+      </div>
+      <aside class="sheet facts-card" aria-label="What you get">
+        <h3>What you get</h3>
+        <dl>
+          <div><dt>Tools to juggle</dt><dd class="big">1</dd></div>
+          <div><dt>Built around</dt><dd>Your process, your words, your brand</dd></div>
+          <div><dt>Runs on its own</dt><dd>Reminders, follow-ups, payment requests</dd></div>
+          <div><dt>First version</dt><dd>Within weeks, then it grows with you</dd></div>
+          <div><dt>Works in</dt><dd>English and Hebrew, on phone and computer</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <div class="stack">
+      <div class="demo-wrap">
+        <div class="panel crm" id="crm-panel">
+          <div class="panel-bar">
+            <span class="panel-title" id="crm-title">home</span>
+            <div class="tabs" id="crm-tabs" role="tablist">
+              <button role="tab" aria-selected="true" data-shot="home">Home</button>
+              <button role="tab" aria-selected="false" data-shot="client">Customer card</button>
+              <button role="tab" aria-selected="false" data-shot="automations">Automations</button>
+              <button role="tab" aria-selected="false" data-shot="payments">Payments</button>
+              <button role="tab" aria-selected="false" data-shot="session">AI drafts</button>
+              <button role="tab" aria-selected="false" data-shot="analytics">Reports</button>
+            </div>
+          </div>
+          <div class="crm-body">
+            <img id="crm-shot" src="img/crm-home.jpg" width="1600" height="1000" alt="Home screen: what to handle today, today’s schedule and who owes what">
+          </div>
+        </div>
+        <p class="sheet after crm-caption" id="crm-caption">The day starts here: what needs handling, who owes what and today’s schedule, each one tap away.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="sheet">
+        <h2>What I can build for you</h2>
+        <ul>
+          <li><b>Customers and scheduling:</b> a card for every customer with their history, bookings and what they owe, and your existing spreadsheets moved in on day one.</li>
+          <li><b>WhatsApp and email on autopilot:</b> reminders, confirmations, follow-ups and payment requests that go out by themselves, a booking bot, and messages to everyone or a group. You see everything before it goes out.</li>
+          <li><b>Payments and finance:</b> pay links through the card processor you already use, receipts, expenses and an export for your accountant.</li>
+          <li><b>Inventory, staff and tasks:</b> stock levels and supplier orders, a time clock for employees, and tasks that don’t get lost.</li>
+          <li><b>AI where it saves time:</b> summaries of calls and meetings, drafted messages in your voice, and workflows that sort things for you.</li>
+          <li><b>Reports and dashboards</b> that show the business at a glance: income, customers, trends.</li>
+        </ul>
+        <p>And it connects to what you already use, like Google Calendar, Zoom and your accounting software.</p>
+      </section>
+      <div class="stack" style="margin:0">
+        <section class="sheet">
+          <h2>How I work</h2>
+          <p>We start with a call about how your business runs today and what takes the most time. I build only what you need, in your words and your brand, move your data over and connect your tools. Then I train you and stay through the first weeks, because a system nobody uses is just another spreadsheet.</p>
+        </section>
+        <section class="sheet contact-card">
+          <h2>Get in touch</h2>
+          <p>Tell me what eats up your week, and I’ll tell you honestly what a custom system would change.</p>
+          <a class="btn" href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <p class="sign">Adi</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Adi Gorsky · Tel Aviv area</span>
+    <span><a href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -68,6 +68,31 @@ function toggleBox(el, show) {
    ===================================================================== */
 if ($("report-body")) initReportDemo();
 if ($("jira-body")) initJiraDemo();
+if ($("crm-shot")) initCrmDemo();
+
+/* Custom CRM page: tabs switch between screenshots of the demo CRM */
+function initCrmDemo() {
+  const SHOTS = {
+    home: ["home", "Home screen: what to handle today, today’s schedule and who owes what", "The day starts here: what needs handling, who owes what and today’s schedule, each one tap away."],
+    client: ["customer card", "Customer card: details, history, bookings and open payments", "One card per customer: details, history, every booking, a price per customer, and what’s open to pay with one tick."],
+    automations: ["automations", "Automations: every message going out in the next 24 hours", "Every automatic message for the next 24 hours, before it goes out. Skip one, or pause everything for a vacation."],
+    payments: ["payments", "Payments: who paid, what’s open and receipts", "Who paid, who hasn’t and for how long, with reminders, pay links and receipts in the same row."],
+    session: ["ai drafts", "An AI-drafted summary next to the email the customer will get", "AI drafts the follow-up after a call or meeting. You edit it, see the branded email, and send."],
+    analytics: ["reports", "Reports: income, customers and activity over time", "Income by month and service, new customers and where they came from, and the busiest days."],
+  };
+  const img = $("crm-shot");
+  document.querySelectorAll("#crm-tabs [role=tab]").forEach((t) => t.addEventListener("click", () => {
+    const [title, alt, caption] = SHOTS[t.dataset.shot];
+    document.querySelectorAll("#crm-tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", b === t ? "true" : "false"));
+    img.classList.add("swap");
+    setTimeout(() => {
+      img.src = `img/crm-${t.dataset.shot}.jpg`; img.alt = alt;
+      $("crm-title").textContent = title; $("crm-caption").textContent = caption;
+      img.onload = () => img.classList.remove("swap");
+    }, reduceMotion ? 0 : 200);
+  }));
+  Object.keys(SHOTS).forEach((k) => { const i = new Image(); i.src = `img/crm-${k}.jpg`; });
+}
 
 function initReportDemo() {
 const R = window.REPORT;
