@@ -368,3 +368,23 @@ html:active-view-transition-type(back) .next a[href="crm.html"] { view-transitio
   .tabs-nav::-webkit-scrollbar { display: none; }
   .top-right { min-width: 0; }
 }
+.deck-links { font: 15px var(--ui); color: var(--muted); margin-top: 14px; }
+/* Custom CRM: off-the-shelf vs built for you */
+.compare { margin: 22px 0; }
+.compare > p { max-width: 70ch; }
+.compare-table { margin: 18px 0; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; font-family: var(--ui); font-size: 15px; }
+.compare-row { display: grid; grid-template-columns: minmax(140px, .7fr) 1fr 1fr; border-top: 1px solid var(--rule); }
+.compare-row:first-child { border-top: 0; }
+.compare-row > * { padding: 12px 16px; line-height: 1.45; }
+.compare-row > :nth-child(2) { color: var(--muted); }
+.compare-row > :nth-child(3) { background: color-mix(in srgb, var(--c1) 9%, transparent); }
+.compare-head { font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--soft); }
+.compare-head > :nth-child(3) { color: var(--c1); }
+.compare .honest { font-size: 16px; color: var(--muted); border-left: 3px solid var(--c1); padding-left: 14px; }
+@media (max-width: 640px) {
+  .compare-head { display: none; }
+  .compare-row { grid-template-columns: 1fr; }
+  .compare-row > b { padding-bottom: 0; }
+  .compare-row > :nth-child(2)::before { content: "Off-the-shelf: "; font-weight: 600; }
+  .compare-row > :nth-child(3)::before { content: "Built for you: "; font-weight: 600; color: var(--c1); }
+}
