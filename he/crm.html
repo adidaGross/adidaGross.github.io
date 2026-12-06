@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM בהתאמה אישית · עדי גורסקי – ייעוץ ומערכות</title>
+  <link rel="alternate" hreflang="en" href="https://adigorsky.com/crm.html">
+  <link rel="alternate" hreflang="he" href="https://adigorsky.com/he/crm.html">
+  <link rel="alternate" hreflang="x-default" href="https://adigorsky.com/crm.html">
+  <script>
+    // Language: a saved choice wins; otherwise a first visit follows the device's main language
+    (function () {
+      try {
+        var isHe = document.documentElement.lang === "he", saved = null;
+        try { saved = localStorage.getItem("lang"); } catch (e) {}
+        if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+        var fromSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        if (!saved && fromSite) return;
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        var want = saved || (/^(he|iw)\b/i.test(first) ? "he" : "en");
+        var page = location.pathname.split("/").pop() || "index.html";
+        if (want === "he" && !isHe) location.replace("he/" + page + location.search + location.hash);
+        else if (want === "en" && isHe) location.replace("../" + page + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="מערכות CRM שנבנות סביב הדרך שבה העסק שלכם כבר עובד: לקוחות, תורים, תשלומים והודעות במקום אחד, והעבודה השגרתית קורית לבד.">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    // Browsers without cross-page transitions (or a page opened as a local file) get a simple fade instead
+    if (!("onpagereveal" in window) || location.protocol === "file:") document.documentElement.classList.add("fx-fallback");
+    // Back and forward buttons get a plain fade; only a click on a card grows it into the page
+    const markBack = (type, e) => { if (e.viewTransition && type === "traverse") e.viewTransition.types.add("back"); };
+    addEventListener("pageswap", (e) => markBack(e.activation && e.activation.navigationType, e));
+    addEventListener("pagereveal", (e) => markBack(window.navigation && navigation.activation && navigation.activation.navigationType, e));
+  </script>
+  <link rel="icon" href="../img/faultwise-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="page-crm">
+  <div class="bg" aria-hidden="true"><div class="bg-layer"><span></span><span></span><span></span></div></div>
+  <header class="top">
+    <div class="top-inner">
+      <a class="name" href="index.html">עדי גורסקי<span class="name-sub">ייעוץ ומערכות</span></a>
+      <div class="top-right">
+        <nav class="tabs-nav" aria-label="עמודים">
+          <a href="index.html">אודות</a>
+          <a href="consulting.html">ייעוץ</a>
+          <a href="faultwise.html">אוטומציה עם Faultwise</a>
+          <a href="crm.html" aria-current="page">CRM בהתאמה אישית</a>
+        </nav>
+        <div class="top-actions">
+          <a class="lang-switch" href="../crm.html" hreflang="en" lang="en">English</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">מצב כהה</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="sheet">
+        <h1>לנהל את ה<span class="mark">עסק</span> לא אמור להיות עבודה שנייה.</h1>
+        <p class="opening">הלקוחות בגיליון אקסל, התורים ביומן, התשלומים באפליקציה של הבנק, והתזכורות נשלחות בוואטסאפ אחת־אחת. רוב העסקים מוצאים את עצמם מחברים כלים בכוח, ומי שמחזיק את הכול ביחד זה אתם.</p>
+        <p>אני בונה מערכות CRM בהתאמה אישית, סביב הדרך שבה העסק כבר עובד: מקום אחד ללקוחות, לתורים, לתשלומים ולהודעות, והעבודה השגרתית רצה לבד. לא עוד כלי גנרי שצריך להתאים את עצמכם אליו, אלא מערכת שנבנתה בשביל העסק שלכם וגדלה יחד איתו.</p>
+        <p>המסכים כאן למטה הם דוגמה אחת: מערכת שעובדת כל יום בעסק נותן שירות קטן, מוצגת כאן עם נתוני דמו.</p>
+      </div>
+      <aside class="sheet facts-card" aria-label="מה מקבלים">
+        <h3>מה מקבלים</h3>
+        <dl>
+          <div><dt>כמה כלים לנהל</dt><dd class="big">1</dd></div>
+          <div><dt>נבנית סביב</dt><dd>התהליכים שלכם, השפה שלכם, המותג שלכם</dd></div>
+          <div><dt>קורה לבד</dt><dd>תזכורות, מעקבים, בקשות תשלום</dd></div>
+          <div><dt>גרסה ראשונה</dt><dd>תוך כמה שבועות, ומשם היא גדלה איתכם</dd></div>
+          <div><dt>עובדת ב</dt><dd>עברית ואנגלית, בטלפון ובמחשב</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <div class="stack">
+      <div class="demo-wrap">
+        <div class="panel crm" id="crm-panel">
+          <div class="panel-bar">
+            <span class="panel-title" id="crm-title">בית</span>
+            <div class="tabs" id="crm-tabs" role="tablist">
+              <button role="tab" aria-selected="true" data-shot="home">בית</button>
+              <button role="tab" aria-selected="false" data-shot="client">כרטיס לקוח</button>
+              <button role="tab" aria-selected="false" data-shot="automations">אוטומציות</button>
+              <button role="tab" aria-selected="false" data-shot="payments">תשלומים</button>
+              <button role="tab" aria-selected="false" data-shot="session">טיוטות AI</button>
+              <button role="tab" aria-selected="false" data-shot="analytics">דוחות</button>
+            </div>
+          </div>
+          <div class="crm-body">
+            <img id="crm-shot" src="../img/crm-home.jpg" width="1600" height="1000" alt="מסך הבית: מה צריך לטפל בו היום, הלו״ז של היום ומי חייב מה">
+          </div>
+        </div>
+        <p class="sheet after crm-caption" id="crm-caption">היום מתחיל כאן: מה מחכה לטיפול, מי חייב מה והלו״ז של היום, הכול במרחק נגיעה.</p>
+      </div>
+    </div>
+
+    <section class="sheet compare" aria-labelledby="why-custom">
+      <h2 id="why-custom">למה מערכת מותאמת אישית, ולא עוד מנוי ל־CRM?</h2>
+      <p>מערכות CRM מוכנות נבנות בשביל אלפי עסקים בבת אחת, ולכן הן לא מתאימות בדיוק לאף אחד מהם. ככה זה נראה בפועל.</p>
+      <div class="compare-table" role="table" aria-label="CRM מוכן לעומת מערכת שנבנתה בשבילכם">
+        <div class="compare-row compare-head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">CRM מוכן</span>
+          <span role="columnheader">נבנה בשבילכם</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">התאמה</b>
+          <span role="cell">אתם משנים את הדרך שבה אתם עובדים כדי להתאים למסכים ולשדות של הכלי.</span>
+          <span role="cell">המערכת עובדת כמו שאתם כבר עובדים, ומדברת בשפה שלכם.</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">על מה משלמים</b>
+          <span role="cell">תשלום לכל משתמש, כל חודש, כולל פיצ׳רים שלעולם לא תפתחו. תוספות עולות בנפרד.</span>
+          <span role="cell">רק החלקים שאתם צריכים, בתשלום חודשי קבוע אחד, לא לפי משתמש.</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">וואטסאפ</b>
+          <span role="cell">בדרך כלל תוסף בתשלום או פלאגין של צד שלישי, אם יש בכלל.</span>
+          <span role="cell">מובנה במערכת: תזכורות, אישורים, בוט לקביעת תורים ותשובות, הכול במקום אחד.</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">הקמה</b>
+          <span role="cell">אתם מגדירים הכול בעצמכם, או משלמים לשותף שיגדיר בשבילכם.</span>
+          <span role="cell">אני בונה את המערכת, מעבירה אליה את הנתונים מהגיליונות שלכם, ומדריכה אתכם.</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">שפה וצרכים מקומיים</b>
+          <span role="cell">העברית לרוב חלקית, ואפליקציות תשלום מקומיות או כללי מס הם בגדר מחשבה שנייה.</span>
+          <span role="cell">עברית או אנגלית, מימין לשמאל, עם אמצעי התשלום והדוחות שהעסק שלכם משתמש בהם.</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">כשצריך שינוי</b>
+          <span role="cell">בקשות לפיצ׳רים נכנסות לתור שאין לכם שליטה עליו.</span>
+          <span role="cell">אתם מבקשים, וזה נבנה, סביב הדבר הבא שמאט אתכם.</span>
+        </div>
+        <div class="compare-row" role="row">
+          <b role="rowheader">הנתונים שלכם</b>
+          <span role="cell">הייצוא מוגבל, וקשה לעזוב.</span>
+          <span role="cell">שלכם: גיבויים מלאים וייצוא לאקסל מתי שתרצו.</span>
+        </div>
+      </div>
+      <p class="honest"><b>מתי עדיף כלי מוכן:</b> אם כלי סטנדרטי כבר מתאים לדרך שבה אתם עובדים, או שאתם צריכים מאות אינטגרציות מוכנות, לכו עליו. אגיד לכם את זה כבר בשיחה הראשונה.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="sheet">
+        <h2>מה אני יכולה לבנות בשבילכם</h2>
+        <ul>
+          <li><b>לקוחות ותורים:</b> כרטיס לכל לקוח עם ההיסטוריה, התורים ומה שהוא חייב, והגיליונות הקיימים שלכם עוברים פנימה כבר ביום הראשון.</li>
+          <li><b>וואטסאפ ואימייל על טייס אוטומטי:</b> תזכורות, אישורים, מעקבים ובקשות תשלום שיוצאים לבד, בוט לקביעת תורים, והודעות לכולם או לקבוצה. אתם רואים כל הודעה לפני שהיא יוצאת.</li>
+          <li><b>תשלומים וכספים:</b> לינקים לתשלום דרך חברת הסליקה שאתם כבר עובדים איתה, קבלות, הוצאות וייצוא לרואה החשבון.</li>
+          <li><b>מלאי, עובדים ומשימות:</b> רמות מלאי והזמנות מספקים, שעון נוכחות לעובדים, ומשימות שלא הולכות לאיבוד.</li>
+          <li><b>AI איפה שהוא חוסך זמן:</b> סיכומים של שיחות ופגישות, טיוטות להודעות בסגנון שלכם, ותהליכי עבודה שממיינים דברים בשבילכם.</li>
+          <li><b>דוחות ודשבורדים</b> שמראים את העסק במבט אחד: הכנסות, לקוחות, מגמות.</li>
+        </ul>
+        <p>והכול מתחבר למה שאתם כבר משתמשים בו, כמו Google Calendar, Zoom ותוכנת הנהלת החשבונות שלכם.</p>
+      </section>
+      <div class="stack" style="margin:0">
+        <section class="sheet">
+          <h2>איך אני עובדת</h2>
+          <p>מתחילים בשיחה על איך העסק שלכם עובד היום ומה לוקח הכי הרבה זמן. אני בונה רק את מה שאתם צריכים, בשפה ובמותג שלכם, מעבירה את הנתונים ומחברת את הכלים שלכם. אחר כך אני מדריכה אתכם ונשארת איתכם בשבועות הראשונים, כי מערכת שאף אחד לא משתמש בה היא בסך הכול עוד גיליון אקסל.</p>
+        </section>
+        <section class="sheet contact-card">
+          <h2>בואו נדבר</h2>
+          <p>ספרו לי מה אוכל לכם את השבוע, ואני אגיד לכם בכנות מה מערכת מותאמת אישית הייתה משנה.</p>
+          <div class="contact-list">
+            <a class="contact-row" href="mailto:adig128@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>אימייל</small><b><bdi dir="ltr">adig128@gmail.com</bdi></b></span></a>
+            <a class="contact-row" href="tel:+972505892290"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>טלפון</small><b><bdi dir="ltr">+972-50-589-2290</bdi></b></span></a>
+            <a class="contact-row" href="https://wa.me/972505892290" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></span><span><small>וואטסאפ</small><b>שלחו לי הודעה</b></span></a>
+            <a class="contact-row" href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg></span><span><small>לינקדאין</small><b>עדי גורסקי</b></span></a>
+          </div>
+          <p class="sign">עדי</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <span>עדי גורסקי – ייעוץ ומערכות · אזור תל אביב</span>
+    <span><a href="mailto:adig128@gmail.com"><bdi dir="ltr">adig128@gmail.com</bdi></a> · <a href="tel:+972505892290"><bdi dir="ltr">+972-50-589-2290</bdi></a> · <a href="https://wa.me/972505892290" target="_blank" rel="noopener">וואטסאפ</a> · <a href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">לינקדאין</a></span>
+  </footer>
+  <script src="../js/app.js"></script>
+</body>
+</html>

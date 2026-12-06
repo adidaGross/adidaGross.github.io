@@ -1,6 +1,10 @@
 // Two before/after demos. All text goes in with textContent, never as HTML.
 
 const $ = (id) => document.getElementById(id);
+// Hebrew pages live in he/ and set <html lang="he">: demos switch their text and asset paths
+const HE = document.documentElement.lang === "he";
+const BASE = HE ? "../" : "";
+const tr = (en, he) => (HE ? he : en);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
 
@@ -72,7 +76,14 @@ if ($("crm-shot")) initCrmDemo();
 
 /* Custom CRM page: tabs switch between screenshots of the demo CRM */
 function initCrmDemo() {
-  const SHOTS = {
+  const SHOTS = HE ? {
+    home: ["בית", "מסך הבית: מה לטפל היום, הלו״ז של היום ומי חייב מה", "היום מתחיל כאן: מה צריך טיפול, מי חייב מה והלו״ז של היום, כל דבר בלחיצה אחת."],
+    client: ["כרטיס לקוח", "כרטיס לקוח: פרטים, היסטוריה, תורים ותשלומים פתוחים", "כרטיס אחד לכל לקוח: פרטים, היסטוריה, כל התורים, מחיר לכל לקוח, ומה פתוח לתשלום בסימון אחד."],
+    automations: ["אוטומציות", "אוטומציות: כל ההודעות שיוצאות ב-24 השעות הקרובות", "כל הודעה אוטומטית של 24 השעות הקרובות, לפני שהיא יוצאת. אפשר לדלג על אחת, או לעצור הכול לחופשה."],
+    payments: ["תשלומים", "תשלומים: מי שילם, מה פתוח וקבלות", "מי שילם, מי לא וכמה זמן, עם תזכורות, קישורי תשלום וקבלות באותה שורה."],
+    session: ["טיוטות AI", "סיכום שנוסח ע״י AI לצד המייל שהלקוח יקבל", "ה-AI מנסח את המעקב אחרי שיחה או פגישה. אתם עורכים, רואים את המייל הממותג ושולחים."],
+    analytics: ["דוחות", "דוחות: הכנסות, לקוחות ופעילות לאורך זמן", "הכנסות לפי חודש ושירות, לקוחות חדשים ומאיפה הגיעו, והימים העמוסים ביותר."],
+  } : {
     home: ["home", "Home screen: what to handle today, today’s schedule and who owes what", "The day starts here: what needs handling, who owes what and today’s schedule, each one tap away."],
     client: ["customer card", "Customer card: details, history, bookings and open payments", "One card per customer: details, history, every booking, a price per customer, and what’s open to pay with one tick."],
     automations: ["automations", "Automations: every message going out in the next 24 hours", "Every automatic message for the next 24 hours, before it goes out. Skip one, or pause everything for a vacation."],
@@ -86,40 +97,41 @@ function initCrmDemo() {
     document.querySelectorAll("#crm-tabs [role=tab]").forEach((b) => b.setAttribute("aria-selected", b === t ? "true" : "false"));
     img.classList.add("swap");
     setTimeout(() => {
-      img.src = `img/crm-${t.dataset.shot}.jpg`; img.alt = alt;
+      img.src = `${BASE}img/crm-${t.dataset.shot}.jpg`; img.alt = alt;
       $("crm-title").textContent = title; $("crm-caption").textContent = caption;
       img.onload = () => img.classList.remove("swap");
     }, reduceMotion ? 0 : 200);
   }));
-  Object.keys(SHOTS).forEach((k) => { const i = new Image(); i.src = `img/crm-${k}.jpg`; });
+  Object.keys(SHOTS).forEach((k) => { const i = new Image(); i.src = `${BASE}img/crm-${k}.jpg`; });
 }
 
 function initReportDemo() {
 const R = window.REPORT;
 const failures = R.failures;
 const SEV = ["critical", "high", "medium", "low"];
+const SEV_HE = { critical: "קריטי", high: "גבוה", medium: "בינוני", low: "נמוך" };
 const appBugs = failures.filter((f) => f.verdict === "app-bug").sort((a, b) => SEV.indexOf(a.severity) - SEV.indexOf(b.severity));
 const brokenTests = failures.filter((f) => f.verdict === "test-bug");
 
 function renderRaw() {
-  $("report-title").textContent = "nightly e2e run";
+  $("report-title").textContent = tr("nightly e2e run", "ריצת e2e לילית");
   const lines = failures.map((f, i) =>
     h("div", { class: "line", "data-i": i },
       h("span", { class: "x" }, "✘"),
       h("span", { class: "t" }, f.title, h("span", { class: "e" }, `${f.file} · ${f.error}`)),
-      h("span", { class: `tag ${f.verdict === "app-bug" ? "bug" : "test"}` }, f.verdict === "app-bug" ? "APP BUG" : "BROKEN TEST")
+      h("span", { class: `tag ${f.verdict === "app-bug" ? "bug" : "test"}` }, f.verdict === "app-bug" ? tr("APP BUG", "באג במוצר") : tr("BROKEN TEST", "בדיקה שבורה"))
     )
   );
   $("report-body").replaceChildren(
-    h("div", { class: "raw" }, h("div", { class: "sum" }, `${failures.length} failed · ${R.passed} passed · ${failures.length + R.passed} tests`), lines)
+    h("div", { class: "raw" }, h("div", { class: "sum" }, tr(`${failures.length} failed · ${R.passed} passed · ${failures.length + R.passed} tests`, `${failures.length} נכשלו · ${R.passed} עברו · ${failures.length + R.passed} בדיקות`)), lines)
   );
 }
 
 async function triage() {
   const btn = $("triage-btn");
   btn.disabled = true;
-  btn.textContent = "Reading the failures…";
-  $("report-title").textContent = "Faultwise is reading the run…";
+  btn.textContent = tr("Reading the failures…", "קורא את הכישלונות…");
+  $("report-title").textContent = tr("Faultwise is reading the run…", "Faultwise קורא את הריצה…");
   const lines = [...document.querySelectorAll("#report-body .line")];
   for (const line of lines) {
     line.classList.add("scan");
@@ -133,39 +145,43 @@ async function triage() {
     renderTriaged();
     btn.hidden = true;
     btn.disabled = false;
-    btn.textContent = "Sort it with Faultwise";
+    btn.textContent = tr("Sort it with Faultwise", "למיין עם Faultwise");
     $("raw-btn").hidden = false;
     toggleBox($("tests-outcome"), true);
   }, $("raw-btn"));
 }
 
 function renderTriaged() {
-  $("report-title").textContent = "sorted by Faultwise";
+  $("report-title").textContent = tr("sorted by Faultwise", "מוין ע״י Faultwise");
   let ticket = 214;
   const bugItems = appBugs.map((f) =>
     h("div", { class: "item" },
-      h("span", { class: `sev ${f.severity || "low"}` }, f.severity || "low"),
+      h("span", { class: `sev ${f.severity || "low"}` }, HE ? SEV_HE[f.severity || "low"] : f.severity || "low"),
       h("div", { class: "what" }, h("b", {}, f.title), h("span", {}, f.summary)),
-      h("span", { class: "pill" }, `PROJ-${ticket++} created`)
+      h("span", { class: "pill" }, tr(`PROJ-${ticket++} created`, `נפתח PROJ-${ticket++}`))
     )
   );
   const testItems = brokenTests.map((f) =>
     h("div", { class: "item" },
-      h("span", { class: "sev fixed" }, "test fix"),
+      h("span", { class: "sev fixed" }, tr("test fix", "תיקון בדיקה")),
       h("div", { class: "what" }, h("b", {}, f.title), h("span", {}, f.summary)),
-      h("span", { class: "pill ok" }, f.healed ? "passes now" : "needs review")
+      h("span", { class: "pill ok" }, f.healed ? tr("passes now", "עוברת עכשיו") : tr("needs review", "דורשת בדיקה"))
     )
   );
   const critical = appBugs.filter((f) => f.severity === "critical").length;
   $("report-body").replaceChildren(
     h("div", { class: "triaged" },
-      h("p", { class: "tally" },
+      HE ? h("p", { class: "tally" },
+        h("b", { class: "bug" }, `${appBugs.length} באגים אמיתיים`), ` (${critical} ${critical === 1 ? "קריטי" : "קריטיים"}) עברו למפתחים עם ראיות והצעת תיקון. `,
+        h("b", { class: "test" }, `${brokenTests.length} היו בעיות בבדיקות עצמן`), ", ו-",
+        h("b", { class: "ok" }, `${brokenTests.filter((f) => f.healed).length} מתוך ${brokenTests.length}`), " מהן כבר תוקנו ועוברות."
+      ) : h("p", { class: "tally" },
         h("b", { class: "bug" }, `${appBugs.length} real bugs`), ` (${critical} critical) went to the developers with the evidence and a fix. `,
         h("b", { class: "test" }, `${brokenTests.length} were problems in the tests`), ", and ",
         h("b", { class: "ok" }, `${brokenTests.filter((f) => f.healed).length} of ${brokenTests.length}`), " of those are already repaired and passing."
       ),
-      h("div", { class: "group" }, h("h3", {}, "Bugs in the product, most severe first"), bugItems),
-      h("div", { class: "group" }, h("h3", {}, "Problems in the tests"), testItems)
+      h("div", { class: "group" }, h("h3", {}, tr("Bugs in the product, most severe first", "באגים במוצר, מהחמור ביותר")), bugItems),
+      h("div", { class: "group" }, h("h3", {}, tr("Problems in the tests", "בעיות בבדיקות")), testItems)
     )
   );
   $("report-body").scrollTop = 0;
@@ -187,7 +203,36 @@ function initJiraDemo() {
    a Confluence knowledge base and Rovo agents. Demo data.
    ===================================================================== */
 
-const MESSY = [
+const MESSY_HE = [
+  ["לביצוע", "147", [
+    ["לוגין שבור", ["Highest", "אין אחראי", "212 ימים"]],
+    ["הלוגין לא עובד!!!", ["Highest", "אין אחראי"]],
+    ["באג לוגין דחוף", ["Highest", "כפילות?"]],
+    ["לסדר דברים מהפגישה של שלישי", ["אין תיאור"]],
+    ["לקוח שאל שוב על הייצוא", ["Highest", "38 ימים"]],
+  ], "+142 נוספים"],
+  ["בעבודה", "23", [
+    ["ליצור משתמש ללקוח (שוב)", ["עבודה ידנית", "Highest"]],
+    ["גרסה 4.2 מתי??", ["Highest", "אין אחראי"]],
+    ["לבדוק עם דנה", ["אין תיאור"]],
+  ], "+20 נוספים"],
+  ["בעבודה (ישן)", "11", [
+    ["מיגרציה", ["ללא עדכון: חצי שנה"]],
+    ["דשבורד חדש??", ["אין אחראי"]],
+  ], "+9 נוספים"],
+  ["QA??", "9", [
+    ["זה נבדק?", ["אין אחראי"]],
+    ["מחכים לסביבת QA", ["31 ימים"]],
+  ], "+7 נוספים"],
+  ["ממתין", "17", [
+    ["מחכים ללקוח", ["אין SLA", "54 ימים"]],
+    ["מחכים למישהו", ["אין אחראי"]],
+  ], "+15 נוספים"],
+  ["בוצע", "412", [
+    ["תיקון לוגין (נפתח מחדש 3 פעמים)", ["Highest"]],
+  ], "+411 נוספים"],
+];
+const MESSY = HE ? MESSY_HE : [
   ["To do", "147", [
     ["Login broken", ["Highest", "no owner", "212 days"]],
     ["login not working!!!", ["Highest", "no owner"]],
@@ -218,7 +263,28 @@ const MESSY = [
 ];
 
 const PEOPLE = { DL: "#1b3f73", NM: "#2c7a4b", RK: "#a86400", SB: "#7a3b8f", TA: "#c0392b" };
-const CLEAN = [
+const CLEAN_HE = [
+  ["Backlog", "מתועדף", [
+    ["PROJ-231", "ייצוא דוחות ל-CSV", ["Medium"], [], "NM"],
+    ["PROJ-236", "קיצור מיילי ה-onboarding", ["Low"], [], "SB"],
+  ]],
+  ["מוכן לפיתוח", "", [
+    ["PROJ-142", "הלוגין נכשל אחרי איפוס סיסמה", ["High"], ["3 כפילויות קושרו ע״י Rovo"], "DL"],
+    ["PROJ-229", "ייצוא לקוחות נתקע מעל 10 אלף שורות", ["Medium"], ["מהתמיכה, דרך הפורטל"], "RK"],
+  ]],
+  ["בעבודה", "WIP 3 / 3", [
+    ["PROJ-214", "הלוגין מקבל כל סיסמה למשתמש קיים", ["Critical"], ["נפתח ע״י Faultwise", "נותרו 3 שעות ל-SLA"], "TA"],
+    ["PROJ-205", "ייבוא משתמשים מרובה", ["High"], ["אפיון ב-Confluence"], "NM"],
+    ["PROJ-240", "צ׳קליסט לגרסה 4.2", ["High"], ["מקושר לדף הגרסה"], "DL"],
+  ]],
+  ["בבדיקה", "", [
+    ["PROJ-219", "החיפוש מתעלם מאותיות גדולות", ["Medium"], ["עבר לכאן כשה-PR מוזג"], "SB"],
+  ]],
+  ["בוצע", "הספרינט הזה", [
+    ["PROJ-198", "הוספת משתמשים מפורטל הלקוחות", ["Medium"], ["כבר לא צריך נציג"], "RK"],
+  ]],
+];
+const CLEAN = HE ? CLEAN_HE : [
   ["Backlog", "prioritized", [
     ["PROJ-231", "Export reports to CSV", ["Medium"], [], "NM"],
     ["PROJ-236", "Shorter onboarding emails", ["Low"], [], "SB"],
@@ -240,7 +306,15 @@ const CLEAN = [
   ]],
 ];
 
-const RULES = [
+const RULES_HE = [
+  ["קודם עונים", "לקוח פותח פנייה", "", "סוכן Rovo מחפש במאגר הידע ועונה; הפנייה נסגרת רק כשהלקוח מאשר שזה עזר"],
+  ["שירות עצמי", "סוג הפנייה הוא \"הוספת משתמש\"", "", "טופס הפורטל יוצר את המשתמש ישירות, בלי נציג תמיכה"],
+  ["בלי כפילויות", "נפתח באג", "", "Rovo מחפש באגים פתוחים עם אותם תסמינים ומקשר אותם, כך שאחראי אחד מתקן פעם אחת"],
+  ["מסלול קריטי", "העדיפות מוגדרת ל-Critical", "", "התראה לתורן, הפעלת SLA של 4 שעות, הודעה בערוץ הצוות"],
+  ["מקוד לבדיקה", "Pull request מוזג", "המשימה בעבודה", "העברת המשימה ל\"בבדיקה\" ושיוך ל-QA"],
+  ["לפני שמאחרים", "עברו 75% מזמן ה-SLA", "אף אחד לא עדכן את המשימה", "תזכורת לאחראי ועדכון לראש הצוות"],
+];
+const RULES = HE ? RULES_HE : [
   ["Answer first", "A customer opens a request", "", "A Rovo agent searches the knowledge base and answers; the request closes only when the customer says it helped"],
   ["Self-service", "The request type is \"Add a user\"", "", "The portal form creates the user directly. No support agent involved"],
   ["No duplicates", "A bug is created", "", "Rovo looks for open bugs with the same symptoms and links them, so one owner fixes it once"],
@@ -254,7 +328,7 @@ function chip(text, kind = "") {
 }
 
 function renderMessy() {
-  $("jira-title-bar").textContent = "board";
+  $("jira-title-bar").textContent = tr("board", "בורד");
   $("jira-tabs").hidden = true;
   const cols = MESSY.map(([name, count, cards, more]) =>
     h("div", { class: "col-b" },
@@ -282,7 +356,7 @@ function renderCleanBoard() {
           h("div", { class: "meta" },
             prio.map((p) => chip(p, p === "Critical" ? "bad" : "")),
             notes.map((n) => chip(n, "auto")),
-            h("span", { class: "avatar", style: `background:${PEOPLE[who]}`, title: "Owner" }, who)
+            h("span", { class: "avatar", style: `background:${PEOPLE[who]}`, title: tr("Owner", "אחראי") }, who)
           )
         )
       )
@@ -303,6 +377,17 @@ function renderRules() {
 }
 
 function renderKb() {
+  if (HE) return h("div", { class: "kb" },
+    h("div", { class: "crumbs" }, "מרכז העזרה ללקוחות › חשבונות"),
+    h("h3", {}, "איך מוסיפים משתמש לחשבון"),
+    h("div", { class: "byline" }, h("span", {}, "אחראי: צוות התמיכה"), chip("אומת לפני 3 ימים", "good"), chip("בשימוש Rovo", "auto")),
+    h("ol", {},
+      h("li", {}, "פתחו את הגדרות › משתמשים ולחצו על הזמנת משתמש."),
+      h("li", {}, "הזינו את כתובת המייל של העובד ובחרו תפקיד: צופה, עורך או מנהל."),
+      h("li", {}, "תישלח הזמנה במייל, בתוקף ל-7 ימים.")
+    ),
+    h("div", { class: "callout" }, "לא הגיעה הזמנה? בדקו בתיקיית הספאם, ואז לחצו על שליחה חוזרת בעמוד המשתמשים. עדיין לא הגיעה? פתחו פנייה ובחרו \"לא התקבלה הזמנה\".")
+  );
   return h("div", { class: "kb" },
     h("div", { class: "crumbs" }, "Customer Help Center › Accounts"),
     h("h3", {}, "How to add a user to your account"),
@@ -316,7 +401,15 @@ function renderKb() {
   );
 }
 
-const CHAT = [
+const CHAT_HE = [
+  ["user", "לקוח", "איך מוסיפים משתמש חדש לחשבון שלנו?"],
+  ["agent", "Rovo · סוכן תמיכה", "היכנסו להגדרות › משתמשים ולחצו על הזמנת משתמש, הזינו את המייל של העובד ובחרו תפקיד. תישלח הזמנה בתוקף ל-7 ימים. זה פתר את הבעיה?", "מקור: איך מוסיפים משתמש לחשבון (Confluence)"],
+  ["user", "לקוח", "כן, תודה!"],
+  ["sep", "", "הלקוח סגר את הפנייה. בלי טיקט לצוות התמיכה."],
+  ["user", "מהנדסת תמיכה", "לקוח אומר שהוא לא מצליח להתחבר אחרי איפוס סיסמה. בעיה מוכרת?"],
+  ["agent", "Rovo · עוזר תמיכה", "כן. PROJ-142 \"הלוגין נכשל אחרי איפוס סיסמה\" תואם לאותה שגיאה ומוכן לפיתוח (אחראי: DL). קישרתי אליו את הפנייה והכנתי טיוטת עדכון ללקוח.", "נמצא ב-Jira: PROJ-142 ועוד 3 כפילויות מקושרות"],
+];
+const CHAT = HE ? CHAT_HE : [
   ["user", "Customer", "How do I add a new user to our account?"],
   ["agent", "Rovo · support agent", "Go to Settings › Users and click Invite user, enter their work email and pick a role. They'll get an invitation that's valid for 7 days. Did that solve it?", "Source: How to add a user to your account (Confluence)"],
   ["user", "Customer", "Yes, thanks!"],
@@ -344,7 +437,7 @@ async function renderRovo(body) {
 function showTab(name) {
   document.querySelectorAll("#jira-tabs [role=tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
   const body = $("jira-body");
-  const titles = { board: "board, after the cleanup", rules: "Automation rules", kb: "Confluence · Customer Help Center", rovo: "Rovo agents" };
+  const titles = HE ? { board: "בורד, אחרי הסידור", rules: "חוקי אוטומציה", kb: "Confluence · מרכז העזרה ללקוחות", rovo: "סוכני Rovo" } : { board: "board, after the cleanup", rules: "Automation rules", kb: "Confluence · Customer Help Center", rovo: "Rovo agents" };
   $("jira-title-bar").textContent = titles[name];
   if (name === "board") body.replaceChildren(renderCleanBoard());
   if (name === "rules") body.replaceChildren(renderRules());
@@ -352,10 +445,11 @@ function showTab(name) {
   if (name === "rovo") renderRovo(body);
 }
 
+const CLEAN_LABEL = $("clean-btn").textContent;
 async function cleanUp() {
   const btn = $("clean-btn");
   btn.disabled = true;
-  btn.textContent = "Cleaning up…";
+  btn.textContent = tr("Cleaning up…", "מסדרים…");
   const cards = [...document.querySelectorAll("#jira-body .card")];
   for (const c of cards) {
     c.style.transition = "opacity .25s, transform .25s";
@@ -369,7 +463,7 @@ async function cleanUp() {
     showTab("board");
     btn.hidden = true;
     btn.disabled = false;
-    btn.textContent = "Show it after the cleanup";
+    btn.textContent = CLEAN_LABEL;
     $("messy-btn").hidden = false;
     toggleBox($("jira-outcome"), true);
   }, $("messy-btn"));
@@ -424,7 +518,10 @@ if (!reduceMotion) {
   if (!btn) return;
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   const current = () => document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light");
-  const label = () => { btn.textContent = current() === "dark" ? "Light mode" : "Dark mode"; btn.setAttribute("aria-label", `Switch to ${btn.textContent.toLowerCase()}`); };
+  const label = () => {
+    btn.textContent = current() === "dark" ? tr("Light mode", "מצב בהיר") : tr("Dark mode", "מצב כהה");
+    btn.setAttribute("aria-label", tr(`Switch to ${btn.textContent.toLowerCase()}`, `מעבר ל${btn.textContent}`));
+  };
   btn.addEventListener("click", () => {
     const next = current() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -434,6 +531,11 @@ if (!reduceMotion) {
   systemDark.addEventListener?.("change", label);
   label();
 })();
+
+/* Language switch: remember the choice so later visits open in that language */
+document.querySelectorAll(".lang-switch").forEach((a) => a.addEventListener("click", () => {
+  try { localStorage.setItem("lang", a.getAttribute("hreflang")); } catch {}
+}));
 
 /* Fallback page transition: fade the page out, then follow the link */
 if (document.documentElement.classList.contains("fx-fallback") && !reduceMotion) {

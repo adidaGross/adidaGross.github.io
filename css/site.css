@@ -454,3 +454,65 @@ html:active-view-transition-type(back) .next a[href="crm.html"] { view-transitio
   .compare-row > :nth-child(2)::before { content: "Off-the-shelf: "; font-weight: 600; }
   .compare-row > :nth-child(3)::before { content: "Built for you: "; font-weight: 600; color: var(--c1); }
 }
+
+/* =====================================================================
+   Language switch (next to the theme button) and the Hebrew, right-to-left version
+   ===================================================================== */
+.top-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.top-actions .theme-toggle { margin-bottom: 0; }
+.lang-switch { font: 600 13px var(--ui); color: var(--ink); text-decoration: none; background: color-mix(in srgb, var(--card) 70%, transparent); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+.lang-switch:hover { color: var(--ink); border-color: var(--c1); }
+.lang-switch[lang="he"] { font-family: "Assistant", var(--ui); }
+@media (max-width: 560px) {
+  .top-actions { position: absolute; top: 10px; right: 14px; margin: 0; }
+  .top-actions .theme-toggle { position: static; }
+}
+
+/* Hebrew fonts */
+:root[lang="he"] { --serif: "Frank Ruhl Libre", "Source Serif 4", Georgia, serif; --ui: "Assistant", system-ui, -apple-system, "Segoe UI", sans-serif; }
+[dir="rtl"] body { font-size: 20px; }
+
+/* Mirror everything that was laid out for left-to-right */
+[dir="rtl"] ul { padding-left: 0; padding-right: 22px; }
+[dir="rtl"] .kb ol { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .pick ul { padding-left: 0; padding-right: 18px; }
+[dir="rtl"] .after { border-left: 0; padding-left: 0; border-right: 2px solid var(--c3); padding-right: 14px; }
+[dir="rtl"] .fw img { margin-right: 0; margin-left: 2px; }
+[dir="rtl"] .avatar { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .kb .callout { border-left: 0; border-right: 3px solid var(--blue); }
+[dir="rtl"] .next a::before { left: auto; right: 0; }
+[dir="rtl"] .next b::after { content: " ←"; }
+[dir="rtl"] .next a:hover b::after { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .cv li { padding-left: 0; padding-right: 18px; border-left: 0; border-right: 2px solid var(--rule); }
+[dir="rtl"] .cv li::before { left: auto; right: -7px; }
+[dir="rtl"] .name-sub { margin-left: 0; padding-left: 0; border-left: 0; margin-right: 10px; padding-right: 10px; border-right: 1px solid var(--rule); }
+@media (max-width: 560px) {
+  [dir="rtl"] .name-sub { margin-right: 8px; padding-right: 8px; }
+  [dir="rtl"] .top-actions { right: auto; left: 14px; }
+}
+[dir="rtl"] .result-col li { padding-left: 0; padding-right: 26px; }
+[dir="rtl"] .result-col li::before { left: auto; right: 0; }
+[dir="rtl"] .pride { border-left: 0; border-right: 4px solid var(--c1); }
+[dir="rtl"] .steps li::before { left: auto; right: 0; }
+@media (max-width: 560px) { [dir="rtl"] .steps li { padding: 2px 44px 0 0; } }
+[dir="rtl"] .still-choosing { border-left: 0; border-right: 3px solid var(--c1); border-radius: 8px 0 0 8px; }
+[dir="rtl"] .compare .honest { border-left: 0; padding-left: 0; border-right: 3px solid var(--c1); padding-right: 14px; }
+[dir="rtl"] h2::before { background: linear-gradient(270deg, var(--c1), var(--c2)); }
+
+/* Hebrew labels that live in the stylesheet */
+[lang="he"] .rule .w::before { content: "כאשר"; }
+[lang="he"] .rule .i::before { content: "אם"; }
+[lang="he"] .rule .th::before { content: "אז"; }
+@media (max-width: 640px) {
+  [lang="he"] .compare-row > :nth-child(2)::before { content: "CRM מוכן: "; }
+  [lang="he"] .compare-row > :nth-child(3)::before { content: "נבנה בשבילכם: "; }
+}
+
+/* Latin code-like bits (ticket keys, file names, tests) stay left-to-right inside Hebrew */
+[dir="rtl"] .key, [dir="rtl"] .raw, [dir="rtl"] .panel-title { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .raw { text-align: left; }
+/* Phones: the business line sits under the name so it never runs into the buttons */
+@media (max-width: 560px) {
+  .name { display: flex; flex-direction: column; line-height: 1.2; }
+  .name-sub, [dir="rtl"] .name-sub { margin: 2px 0 0; padding: 0; border: 0; font-size: 12px; }
+}

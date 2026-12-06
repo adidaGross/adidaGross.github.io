@@ -4,6 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consulting · Adi Gorsky – Consulting &amp; Systems</title>
+  <link rel="alternate" hreflang="en" href="https://adigorsky.com/consulting.html">
+  <link rel="alternate" hreflang="he" href="https://adigorsky.com/he/consulting.html">
+  <link rel="alternate" hreflang="x-default" href="https://adigorsky.com/consulting.html">
+  <script>
+    // Language: a saved choice wins; otherwise a first visit follows the device's main language
+    (function () {
+      try {
+        var isHe = document.documentElement.lang === "he", saved = null;
+        try { saved = localStorage.getItem("lang"); } catch (e) {}
+        if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+        var fromSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        if (!saved && fromSite) return;
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        var want = saved || (/^(he|iw)\b/i.test(first) ? "he" : "en");
+        var page = location.pathname.split("/").pop() || "index.html";
+        if (want === "he" && !isHe) location.replace("he/" + page + location.search + location.hash);
+        else if (want === "en" && isHe) location.replace("../" + page + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="Jira, Jira Service Management, Confluence and Rovo set up around how your team works, with automations and AI agents that take over the routine work.">
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
@@ -32,7 +52,10 @@
           <a href="faultwise.html">Automation with Faultwise</a>
           <a href="crm.html">Custom CRM</a>
         </nav>
-        <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        <div class="top-actions">
+          <a class="lang-switch" href="he/consulting.html" hreflang="he" lang="he">עברית</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </div>
       </div>
     </div>
   </header>

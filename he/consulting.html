@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ייעוץ · עדי גורסקי – ייעוץ ומערכות</title>
+  <link rel="alternate" hreflang="en" href="https://adigorsky.com/consulting.html">
+  <link rel="alternate" hreflang="he" href="https://adigorsky.com/he/consulting.html">
+  <link rel="alternate" hreflang="x-default" href="https://adigorsky.com/consulting.html">
+  <script>
+    // Language: a saved choice wins; otherwise a first visit follows the device's main language
+    (function () {
+      try {
+        var isHe = document.documentElement.lang === "he", saved = null;
+        try { saved = localStorage.getItem("lang"); } catch (e) {}
+        if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+        var fromSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        if (!saved && fromSite) return;
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        var want = saved || (/^(he|iw)\b/i.test(first) ? "he" : "en");
+        var page = location.pathname.split("/").pop() || "index.html";
+        if (want === "he" && !isHe) location.replace("he/" + page + location.search + location.hash);
+        else if (want === "en" && isHe) location.replace("../" + page + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="Jira, Jira Service Management, Confluence ו-Rovo שמוקמים סביב הדרך שבה הצוות שלכם עובד, עם אוטומציות וסוכני AI שלוקחים על עצמם את העבודה השגרתית.">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    // Browsers without cross-page transitions (or a page opened as a local file) get a simple fade instead
+    if (!("onpagereveal" in window) || location.protocol === "file:") document.documentElement.classList.add("fx-fallback");
+    // Back and forward buttons get a plain fade; only a click on a card grows it into the page
+    const markBack = (type, e) => { if (e.viewTransition && type === "traverse") e.viewTransition.types.add("back"); };
+    addEventListener("pageswap", (e) => markBack(e.activation && e.activation.navigationType, e));
+    addEventListener("pagereveal", (e) => markBack(window.navigation && navigation.activation && navigation.activation.navigationType, e));
+  </script>
+  <link rel="icon" href="../img/faultwise-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="page-consulting">
+  <div class="bg" aria-hidden="true"><div class="bg-layer"><span></span><span></span><span></span></div></div>
+  <header class="top">
+    <div class="top-inner">
+      <a class="name" href="index.html">עדי גורסקי<span class="name-sub">ייעוץ ומערכות</span></a>
+      <div class="top-right">
+        <nav class="tabs-nav" aria-label="עמודים">
+          <a href="index.html">אודות</a>
+          <a href="consulting.html" aria-current="page">ייעוץ</a>
+          <a href="faultwise.html">אוטומציה עם Faultwise</a>
+          <a href="crm.html">CRM בהתאמה אישית</a>
+        </nav>
+        <div class="top-actions">
+          <a class="lang-switch" href="../consulting.html" hreflang="en" lang="en">English</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">מצב כהה</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="sheet">
+        <h1>גם ה-<span class="mark">Jira</span> שלכם נראה ככה?</h1>
+        <p class="opening">הכול Highest. אף אחד לא יודע מי אחראי על מה. אותו באג מדווח שלוש פעמים. התמיכה פותחת משתמשים ידנית, והתשובות נמצאות רק בראש של אדם אחד.</p>
+        <p>הייתי בדיוק שם. בחברה הקודמת שלי לא היו תהליכי עבודה מוגדרים, לא היו אוטומציות ולא היו התראות. לקוחות פנו לתמיכה בשביל דברים בסיסיים, כמו פתיחת משתמש, וכל טיקט נחקר ידנית. הקמתי את Jira Service Management מאפס, בניתי מחדש את פרויקט ה-R&amp;D עם בורד אחד ותהליכי עבודה ברורים, כתבתי מאגרי ידע ב-Confluence, ובניתי שני סוכני AI עם Rovo ו-Claude.</p>
+        <p id="jira-intro">הבורד שלמטה מבוסס על נתוני דמו, אבל ההקמה היא בדיוק זו שבניתי.</p>
+        <p class="still-choosing">עדיין בוחרים מערכת, או מתלבטים בין Atlassian ל-monday.com? <a href="#choosing">כך אני עוזרת לכם להחליט ←</a></p>
+      </div>
+      <aside class="sheet facts-card" aria-label="ההקמה שבניתי">
+        <h3>ההקמה שבניתי</h3>
+        <dl>
+          <div><dt>משתמשי R&amp;D</dt><dd class="big"><bdi dir="ltr">~100</bdi></dd></div>
+          <div><dt>צוות תמיכה</dt><dd>10 אנשים</dd></div>
+          <div><dt>נבנה מאפס</dt><dd>Jira Service Management, תהליכי עבודה, מאגרי ידע</dd></div>
+          <div><dt>סוכני AI</dt><dd>2, עם Rovo ו-Claude</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <div class="stack">
+      <div class="demo-wrap">
+        <div class="panel jira" id="jira-panel">
+          <div class="panel-bar">
+            <span class="panel-title" id="jira-title-bar">בורד</span>
+            <div class="tabs" id="jira-tabs" role="tablist" hidden>
+              <button role="tab" aria-selected="true" data-tab="board">בורד</button>
+              <button role="tab" aria-selected="false" data-tab="rules">אוטומציות</button>
+              <button role="tab" aria-selected="false" data-tab="kb">Confluence</button>
+              <button role="tab" aria-selected="false" data-tab="rovo">Rovo</button>
+            </div>
+          </div>
+          <div class="jira-body" id="jira-body" aria-live="polite"></div>
+        </div>
+        <p class="swipe">החליקו את הבורד הצידה כדי לראות את כל העמודות.</p>
+        <div class="demo-actions">
+          <button class="btn" id="clean-btn" type="button">הראו לי אחרי הסידור</button>
+          <button class="link-btn" id="messy-btn" type="button" hidden>חזרה לבורד המבולגן</button>
+        </div>
+      </div>
+      <p class="sheet after" id="jira-outcome" hidden>עברו בין הלשוניות: החוקים שעושים את העבודה השגרתית, מאמר העזרה שאנשים באמת מעדכנים, וסוכני Rovo שעונים ללקוח ומזהים באג מוכר.</p>
+    </div>
+
+    <section class="sheet results" id="results">
+      <h2>מה השתנה אחרי ההקמה</h2>
+      <p class="results-intro">זה מה שההקמה שלמעלה שינתה בחברה הקודמת שלי, לצוות התמיכה ול-R&amp;D.</p>
+      <div class="results-grid">
+        <div class="result-col">
+          <h3>לתמיכה וללקוחות</h3>
+          <ul>
+            <li>תגובות מהירות יותר, והלקוחות תמיד ידעו איפה הפנייה שלהם עומדת</li>
+            <li>פחות טיקטים, כי סוכני ה-AI ענו על הרבה שאלות עוד לפני שנפתח טיקט</li>
+            <li>טיקטים שכן נפתחו הגיעו עם הערכה ראשונית של הסוכן כבר מצורפת</li>
+            <li>דשבורד שבו מנהלת התמיכה רואה את הסטטוס של כל טיקט</li>
+          </ul>
+        </div>
+        <div class="result-col">
+          <h3>ל-R&amp;D ולכל הצוותים</h3>
+          <ul>
+            <li>גרסאות מתוכננות עם release candidates ברורים</li>
+            <li>סטטוסים ברורים שכל צוות מבין באותה צורה</li>
+            <li>עבודה חלקה יותר בין התמיכה לצוות הפיתוח, עם פחות שיחות צד מחוץ ל-Jira</li>
+            <li>דשבורדים שמראים איפה הכול עומד, בלי לשאול מסביב</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pride">
+        <p class="pride-label">החלק שאני הכי גאה בו</p>
+        <p><b>סוכני ה-Rovo.</b> מעט צוותים יודעים להוציא מ-Rovo ערך אמיתי. בניתי את הידע ואת הסוכנים כך שהם נותנים תשובות טובות ונשארים זולים לכל שימוש, כי המבנה עושה את רוב העבודה.</p>
+      </div>
+    </section>
+
+    <section class="sheet choose" id="choosing">
+      <h2>Atlassian, ‏monday.com או משהו אחר?</h2>
+      <p class="choose-intro">אם אתם מחליטים על איזו מערכת החברה שלכם תעבוד, או אם לאחד כלים מפוזרים, אני אמליץ על מה שמתאים לדרך שבה הצוותים שלכם עובדים, לא על מה שאני במקרה מכירה הכי טוב. לפעמים זה Jira. לפעמים זה monday.com, ‏Linear, או להשאיר את מה שיש ולתקן אותו.</p>
+
+      <div class="picks">
+        <article class="pick">
+          <h3>Jira &amp; Confluence</h3>
+          <p class="pick-tag">לחברות שה-R&amp;D מוביל בהן</p>
+          <h4>מתאים כש...</h4>
+          <ul>
+            <li>ה-R&amp;D במרכז והעבודה עוברת דרך הרבה צוותים</li>
+            <li>צריך תהליכי עבודה מפורטים, הרשאות ותיעוד מלא של שינויים</li>
+            <li>התמיכה צריכה service desk אמיתי עם SLA ופורטל לקוחות</li>
+          </ul>
+          <h4>שימו לב</h4>
+          <p>היא צריכה מישהו שאחראי עליה. בלי תכנון ברור היא הופכת לבורד המבולגן שלמעלה.</p>
+        </article>
+        <article class="pick">
+          <h3>monday.com</h3>
+          <p class="pick-tag">לצוותים עסקיים</p>
+          <h4>מתאים כש...</h4>
+          <ul>
+            <li>רוב המשתמשים הם צוותים עסקיים: שיווק, תפעול, מכירות, PMO</li>
+            <li>הכי חשוב שאנשים לא טכניים יאמצו את המערכת מהר</li>
+            <li>אתם רוצים בורדים ודשבורדים ויזואליים עם מעט הגדרות</li>
+          </ul>
+          <h4>שימו לב</h4>
+          <p>תהליכי פיתוח ותמיכה כבדים יכולים לגדול ממנה, ועלות הרישיונות עולה ככל שגדלים.</p>
+        </article>
+        <article class="pick">
+          <h3>Linear</h3>
+          <p class="pick-tag">לצוותי מוצר מהירים</p>
+          <h4>מתאים כש...</h4>
+          <ul>
+            <li>צוות מוצר ופיתוח מעדיף מהירות על פני הגדרות</li>
+            <li>אתם בסדר עם לעבוד בדרך שהכלי מציע</li>
+            <li>המפתחים באמת ישמרו אותו מעודכן</li>
+          </ul>
+          <h4>שימו לב</h4>
+          <p>הוא בנוי לפיתוח. צוותים עסקיים ותמיכת לקוחות בדרך כלל צריכים כלי נוסף לצידו.</p>
+        </article>
+      </div>
+      <p class="choose-note">הרבה פעמים התשובה הנכונה היא שילוב: R&amp;D ב-Jira או ב-Linear, צוותים עסקיים ב-monday.com, והכול מחובר כך ששום דבר לא מוקלד פעמיים.</p>
+
+      <h3 class="steps-title">איך עובדת בחינת מערכת <span>· בדרך כלל 1–3 שבועות</span></h3>
+      <ol class="steps">
+        <li><b>מקשיבה.</b> אני מדברת עם R&amp;D, מוצר, תמיכה וצוותים עסקיים, וממפה איך העבודה באמת זורמת ואיפה היא נתקעת.</li>
+        <li><b>משווה.</b> דרישות חובה, אינטגרציות, הרשאות ואבטחה, ועלות הרישיונות בגודל שלכם היום ובעוד שנתיים.</li>
+        <li><b>מנסים.</b> אני מקימה את תהליכי העבודה האמיתיים שלכם באפשרות המובילה, וצוות פיילוט עובד בה, כך שההחלטה לא מתקבלת מתוך דמו של איש מכירות.</li>
+        <li><b>מחליטים.</b> אתם מקבלים המלצה כתובה עם הנימוקים, ותוכנית מעבר צעד אחר צעד. אם מתקדמים, אני מובילה את ההגירה ואת ההדרכות.</li>
+      </ol>
+      <p class="choose-cta"><a class="btn" href="#contact">קבעו שיחת היכרות חינם</a><span>שיחת ההיכרות הראשונה היא של 30 דקות, ללא עלות. ספרו לי על הצוותים והכלים שלכם, ואגיד לכם בכנות אם בחינה שווה את זה.</span></p>
+    </section>
+
+    <div class="grid-2">
+      <section class="sheet">
+        <h2>מה אני יכולה להקים בשבילכם</h2>
+        <ul>
+          <li><b>Jira ו-Confluence</b> שמתוכננים סביב הדרך שבה הצוות שלכם באמת עובד: תהליכי עבודה, בורדים, דשבורדים ואוטומציות, או סידור של מערכת שיצאה משליטה.</li>
+          <li><b>Jira Service Management:</b> סוגי פניות, תורים, SLA, פורטל לקוחות ותהליכי הסלמה, כך שהתמיכה מפסיקה להיות תיבת דואר.</li>
+          <li><b>סוכני AI עם Rovo ו-Claude</b> שעונים מתוך מאגר הידע שלכם, ממיינים טיקטים ומוצאים באגים קשורים, ומחוברים דרך MCP כשזה עוזר.</li>
+          <li><b>מאגרי ידע</b> ל-R&amp;D, לתמיכה וללקוחות, כל אחד פתוח לאנשים הנכונים.</li>
+          <li><b>מעבר מ-waterfall ל-agile,</b> עם תכנון גרסאות, אחריות ברורה והדרכה מעשית ל-R&amp;D, ל-QA, לתמיכה ולשירותים.</li>
+        </ul>
+        <p>אני גם מקימה ומבצעת הגירה ל-Linear ול-monday.com, ועוזרת לכם <a href="#choosing">לבחור ביניהן</a>.</p>
+      </section>
+      <div class="stack" style="margin:0">
+        <section class="sheet">
+          <h2>איך אני עובדת</h2>
+          <p>אני מתחילה בלשבת עם האנשים שמשתמשים במערכת כל יום, לא רק עם המנהלים שקנו אותה. אחר כך אני ממפה איך העבודה באמת זורמת, בונה את ההקמה המינימלית שמסירה את החיכוך, ומדריכה עליה את הצוות. אני נשארת עד שמשתמשים בה, כי תהליך עבודה שאף אחד לא עוקב אחריו הוא סתם עוד בורד.</p>
+        </section>
+        <section class="sheet contact-card" id="contact">
+          <h2>בואו נדבר</h2>
+          <p>ספרו לי מה מאט את הצוות שלכם, ואגיד לכם בכנות אם אני יכולה לעזור. שיחת ההיכרות הראשונה, של 30 דקות, היא ללא עלות.</p>
+          <div class="contact-list">
+            <a class="contact-row" href="mailto:adig128@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>אימייל</small><b><bdi dir="ltr">adig128@gmail.com</bdi></b></span></a>
+            <a class="contact-row" href="tel:+972505892290"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>טלפון</small><b><bdi dir="ltr">+972-50-589-2290</bdi></b></span></a>
+            <a class="contact-row" href="https://wa.me/972505892290" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></span><span><small>וואטסאפ</small><b>שלחו לי הודעה</b></span></a>
+            <a class="contact-row" href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg></span><span><small>לינקדאין</small><b>עדי גורסקי</b></span></a>
+          </div>
+          <p class="sign">עדי</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <span>עדי גורסקי – ייעוץ ומערכות · אזור תל אביב</span>
+    <span><a href="mailto:adig128@gmail.com"><bdi dir="ltr">adig128@gmail.com</bdi></a> · <a href="tel:+972505892290"><bdi dir="ltr">+972-50-589-2290</bdi></a> · <a href="https://wa.me/972505892290" target="_blank" rel="noopener">וואטסאפ</a> · <a href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">לינקדאין</a></span>
+  </footer>
+  <script src="../js/app.js"></script>
+</body>
+</html>
