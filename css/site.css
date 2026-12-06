@@ -543,3 +543,9 @@ html:active-view-transition-type(back) .next a[href="crm.html"] { view-transitio
 .tag-best { display: inline-block; margin-inline-start: 6px; font: 600 11px var(--ui); text-transform: uppercase; letter-spacing: .04em; color: var(--green); }
 .bench-note { font-size: 16px; color: var(--muted); }
 .bench-note span { display: block; margin-top: 6px; font-size: 14px; }
+
+/* WhatsApp call-to-action buttons (Custom CRM) */
+.wa-cta .btn { display: inline-flex; align-items: center; gap: 8px; }
+.wa-cta .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.wa-cta span:empty { display: none; }
+.contact-card .wa-cta { margin: 14px 0 4px; }
