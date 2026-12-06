@@ -537,6 +537,68 @@ document.querySelectorAll(".lang-switch").forEach((a) => a.addEventListener("cli
   try { localStorage.setItem("lang", a.getAttribute("hreflang")); } catch {}
 }));
 
+/* Email links: an email link only works when the device has a mail app set up.
+   So a click also copies the address and offers to write the email in Gmail. */
+(function emailHelper() {
+  let toast, timer;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    const addr = a.getAttribute("href").slice(7).split("?")[0];
+    try { navigator.clipboard?.writeText(addr); } catch {}
+    if (!toast) {
+      toast = h("div", { class: "toast", role: "status", "aria-live": "polite" });
+      document.body.append(toast);
+    }
+    const gmail = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(addr)}`;
+    toast.replaceChildren(
+      h("span", {}, tr("Email copied: ", "המייל הועתק: "), h("bdi", { dir: "ltr" }, addr)),
+      h("a", { href: gmail, target: "_blank", rel: "noopener" }, tr("Write in Gmail", "כתיבה ב-Gmail"))
+    );
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 7000);
+  });
+})();
+
+/* Contact form: sends through Web3Forms to Adi's inbox and thanks the visitor in place.
+   Without JavaScript the form still posts normally and Web3Forms shows its own page. */
+document.querySelectorAll(".contact-form").forEach((form) => {
+  const status = form.querySelector(".form-status");
+  const btn = form.querySelector("button[type=submit]");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.botcheck && form.botcheck.checked) return;
+    const data = Object.fromEntries(new FormData(form));
+    const contact = (data.contact || "").trim();
+    // An email address becomes the reply-to, so answering is one click
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) data.email = contact;
+    const service = form.service.options[form.service.selectedIndex].text;
+    data.subject = `New inquiry from adigorsky.com: ${service} (${data.name})`;
+    delete data.botcheck;
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = tr("Sending…", "שולחת…");
+    status.hidden = true;
+    try {
+      const res = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(json.message || res.status);
+      form.classList.add("sent");
+      status.textContent = form.dataset.ok;
+      status.className = "form-status ok";
+      form.reset();
+    } catch {
+      status.textContent = form.dataset.err;
+      status.className = "form-status err";
+    } finally {
+      status.hidden = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+});
+
 /* Fallback page transition: fade the page out, then follow the link */
 if (document.documentElement.classList.contains("fx-fallback") && !reduceMotion) {
   document.addEventListener("click", (e) => {

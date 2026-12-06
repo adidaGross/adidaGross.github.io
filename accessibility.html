@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility statement · Adi Gorsky – Consulting &amp; Systems</title>
+  <link rel="alternate" hreflang="en" href="https://adigorsky.com/accessibility.html">
+  <link rel="alternate" hreflang="he" href="https://adigorsky.com/he/accessibility.html">
+  <link rel="alternate" hreflang="x-default" href="https://adigorsky.com/accessibility.html">
+  <script>
+    // Language: a saved choice wins; otherwise a first visit follows the device's main language
+    (function () {
+      try {
+        var isHe = document.documentElement.lang === "he", saved = null;
+        try { saved = localStorage.getItem("lang"); } catch (e) {}
+        if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
+        var fromSite = document.referrer && document.referrer.indexOf(location.origin) === 0;
+        if (!saved && fromSite) return;
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        var want = saved || (/^(he|iw)\b/i.test(first) ? "he" : "en");
+        var page = location.pathname.split("/").pop() || "index.html";
+        if (want === "he" && !isHe) location.replace("he/" + page + location.search + location.hash);
+        else if (want === "en" && isHe) location.replace("../" + page + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="How adigorsky.com is made accessible, known limitations, and how to contact Adi Gorsky about accessibility.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Adi Gorsky – Consulting &amp; Systems">
+  <meta property="og:title" content="Accessibility statement · Adi Gorsky – Consulting &amp; Systems">
+  <meta property="og:description" content="How adigorsky.com is made accessible, known limitations, and how to contact Adi Gorsky about accessibility.">
+  <meta property="og:url" content="https://adigorsky.com/accessibility.html">
+  <meta property="og:image" content="https://adigorsky.com/img/og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    // Browsers without cross-page transitions (or a page opened as a local file) get a simple fade instead
+    if (!("onpagereveal" in window) || location.protocol === "file:") document.documentElement.classList.add("fx-fallback");
+    // Back and forward buttons get a plain fade; only a click on a card grows it into the page
+    const markBack = (type, e) => { if (e.viewTransition && type === "traverse") e.viewTransition.types.add("back"); };
+    addEventListener("pageswap", (e) => markBack(e.activation && e.activation.navigationType, e));
+    addEventListener("pagereveal", (e) => markBack(window.navigation && navigation.activation && navigation.activation.navigationType, e));
+  </script>
+  <link rel="icon" type="image/png" href="img/favicon-64.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="page-legal">
+  <div class="bg" aria-hidden="true"><div class="bg-layer"><span></span><span></span><span></span></div></div>
+  <header class="top">
+    <div class="top-inner">
+      <a class="name" href="index.html">Adi Gorsky<span class="name-sub">Consulting &amp; Systems</span></a>
+      <div class="top-right">
+        <nav class="tabs-nav" aria-label="Pages">
+          <a href="index.html">About</a>
+          <a href="consulting.html">Consulting</a>
+          <a href="faultwise.html"><span class="nav-long">Automation with </span>Faultwise</a>
+          <a href="crm.html"><span class="nav-long">Custom </span>CRM</a>
+        </nav>
+        <div class="top-actions">
+          <a class="lang-switch" href="he/accessibility.html" hreflang="he" lang="he">עברית</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">Dark mode</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="sheet legal">
+      <h1>Accessibility statement</h1>
+      <p class="opening">I want everyone to be able to use this website, including people with disabilities. This page explains what has been done to make it accessible, what is known to be missing, and how to reach me if something doesn't work for you.</p>
+
+      <h2>What has been done</h2>
+      <p>The site aims to meet Israeli Standard 5568, which is based on the international WCAG 2.0 guidelines at level AA.</p>
+      <ul>
+        <li>Pages use a clear structure of headings, lists and regions that screen readers can follow.</li>
+        <li>Every page can be used with the keyboard alone, with a visible outline on the focused item.</li>
+        <li>Images have text descriptions, and decorative graphics are hidden from screen readers.</li>
+        <li>Text and background colors were chosen with contrast in mind, in both light and dark mode.</li>
+        <li>Animations stop when your device is set to reduce motion.</li>
+        <li>Each page declares its language and reading direction: English left to right, Hebrew right to left.</li>
+        <li>The site adapts to phones, tablets and computers, and text can be enlarged with the browser's zoom.</li>
+      </ul>
+
+      <h2>Known limitations</h2>
+      <ul>
+        <li>The screens in the Custom CRM demo are images of a system with English text. Each one has a caption that describes it.</li>
+        <li>Some demo content, such as test names and error messages in the Faultwise report, is in English on the Hebrew pages too.</li>
+        <li>The site has not yet been checked by an external accessibility auditor.</li>
+      </ul>
+
+      <h2>Accessibility contact</h2>
+      <p>If something on the site isn't accessible to you, or you have a suggestion, please let me know and I'll do my best to fix it quickly.</p>
+      <ul class="legal-contact">
+        <li><b>Name:</b> Adi Gorsky</li>
+        <li><b>Phone:</b> <a href="tel:+972505892290">+972-50-589-2290</a></li>
+        <li><b>Email:</b> <a href="mailto:adig128@gmail.com">adig128@gmail.com</a></li>
+      </ul>
+      <p class="legal-date">Last updated: December 2026</p>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Adi Gorsky – Consulting &amp; Systems · Tel Aviv area</span>
+    <span><a href="mailto:adig128@gmail.com">adig128@gmail.com</a> · <a href="tel:+972505892290">+972-50-589-2290</a> · <a href="https://wa.me/972505892290" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">LinkedIn</a> · <a href="privacy.html">Privacy</a> · <a href="accessibility.html">Accessibility</a></span>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

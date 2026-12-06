@@ -25,6 +25,17 @@
     })();
   </script>
   <meta name="description" content="Jira, Jira Service Management, Confluence ו-Rovo שמוקמים סביב הדרך שבה הצוות שלכם עובד, עם אוטומציות וסוכני AI שלוקחים על עצמם את העבודה השגרתית.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="עדי גורסקי – ייעוץ ומערכות">
+  <meta property="og:title" content="ייעוץ · עדי גורסקי – ייעוץ ומערכות">
+  <meta property="og:description" content="Jira, Jira Service Management, Confluence ו-Rovo שמוקמים סביב הדרך שבה הצוות שלכם עובד, עם אוטומציות וסוכני AI שלוקחים על עצמם את העבודה השגרתית.">
+  <meta property="og:url" content="https://adigorsky.com/he/consulting.html">
+  <meta property="og:image" content="https://adigorsky.com/img/og-he.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
     // Browsers without cross-page transitions (or a page opened as a local file) get a simple fade instead
@@ -34,7 +45,8 @@
     addEventListener("pageswap", (e) => markBack(e.activation && e.activation.navigationType, e));
     addEventListener("pagereveal", (e) => markBack(window.navigation && navigation.activation && navigation.activation.navigationType, e));
   </script>
-  <link rel="icon" href="../img/faultwise-icon.png">
+  <link rel="icon" type="image/png" href="../img/favicon-64.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -50,8 +62,8 @@
         <nav class="tabs-nav" aria-label="עמודים">
           <a href="index.html">אודות</a>
           <a href="consulting.html" aria-current="page">ייעוץ</a>
-          <a href="faultwise.html">אוטומציה עם Faultwise</a>
-          <a href="crm.html">CRM בהתאמה אישית</a>
+          <a href="faultwise.html"><span class="nav-long">אוטומציה עם </span>Faultwise</a>
+          <a href="crm.html">CRM<span class="nav-long"> בהתאמה אישית</span></a>
         </nav>
         <div class="top-actions">
           <a class="lang-switch" href="../consulting.html" hreflang="en" lang="en">English</a>
@@ -184,7 +196,7 @@
         <li><b>מנסים.</b> אני מקימה את תהליכי העבודה האמיתיים שלכם באפשרות המובילה, וצוות פיילוט עובד בה, כך שההחלטה לא מתקבלת מתוך דמו של איש מכירות.</li>
         <li><b>מחליטים.</b> אתם מקבלים המלצה כתובה עם הנימוקים, ותוכנית מעבר צעד אחר צעד. אם מתקדמים, אני מובילה את ההגירה ואת ההדרכות.</li>
       </ol>
-      <p class="choose-cta"><a class="btn" href="#contact">קבעו שיחת היכרות חינם</a><span>שיחת ההיכרות הראשונה היא של 30 דקות, ללא עלות. ספרו לי על הצוותים והכלים שלכם, ואגיד לכם בכנות אם בחינה שווה את זה.</span></p>
+      <p class="choose-cta"><a class="btn" href="#contact">קבעו שיחת היכרות חינם</a><span>שיחת היכרות ראשונה, של 30 דקות, ללא עלות. ספרו לי על הצוותים והכלים שלכם, ואגיד לכם בכנות אם בחינה שווה את זה.</span></p>
     </section>
 
     <div class="grid-2">
@@ -206,7 +218,22 @@
         </section>
         <section class="sheet contact-card" id="contact">
           <h2>בואו נדבר</h2>
-          <p>ספרו לי מה מאט את הצוות שלכם, ואגיד לכם בכנות אם אני יכולה לעזור. שיחת ההיכרות הראשונה, של 30 דקות, היא ללא עלות.</p>
+          <p>ספרו לי מה מאט את הצוות שלכם, ואגיד לכם בכנות אם אני יכולה לעזור. שיחת היכרות ראשונה, של 30 דקות, ללא עלות.</p>
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-ok="תודה! ההודעה נשלחה, ואחזור אליכם בהקדם." data-err="משהו השתבש וההודעה לא נשלחה. נסו שוב, או כתבו לי בוואטסאפ כאן למטה.">
+            <input type="hidden" name="access_key" value="459ca8e4-12e6-4782-a230-521f160a600d">
+            <input type="hidden" name="from_name" value="adigorsky.com">
+            <input type="hidden" name="page" value="he/consulting.html">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>שם<input type="text" name="name" autocomplete="name" required></label>
+            <label>אימייל או טלפון<input type="text" name="contact" autocomplete="email" inputmode="email" required></label>
+            <label>עסק או חברה <small>(לא חובה)</small><input type="text" name="business" autocomplete="organization"></label>
+            <label>במה אפשר לעזור?<select name="service"><option value="consulting" selected>ייעוץ: בחירה והקמה של המערכת המתאימה</option><option value="faultwise">Faultwise: אוטומציה לבדיקות</option><option value="crm">CRM בהתאמה אישית לעסק שלי</option><option value="other">עוד לא בטוח/ה</option></select></label>
+            <label>כמה מילים על מה שאתם צריכים<textarea name="message" rows="3" required></textarea></label>
+            <label class="consent"><input type="checkbox" name="privacy_consent" value="yes" required><span>קראתי את <a href="privacy.html" target="_blank">מדיניות הפרטיות</a>. הפרטים שלי ישמשו רק כדי לחזור אליי ולא יועברו לאף אחד.</span></label>
+            <button class="btn" type="submit">שליחה</button>
+            <p class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+          <p class="contact-or">או ישירות</p>
           <div class="contact-list">
             <a class="contact-row" href="mailto:adig128@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>אימייל</small><b><bdi dir="ltr">adig128@gmail.com</bdi></b></span></a>
             <a class="contact-row" href="tel:+972505892290"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>טלפון</small><b><bdi dir="ltr">+972-50-589-2290</bdi></b></span></a>
@@ -221,7 +248,7 @@
 
   <footer class="wrap footer">
     <span>עדי גורסקי – ייעוץ ומערכות · אזור תל אביב</span>
-    <span><a href="mailto:adig128@gmail.com"><bdi dir="ltr">adig128@gmail.com</bdi></a> · <a href="tel:+972505892290"><bdi dir="ltr">+972-50-589-2290</bdi></a> · <a href="https://wa.me/972505892290" target="_blank" rel="noopener">וואטסאפ</a> · <a href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">לינקדאין</a></span>
+    <span><a href="mailto:adig128@gmail.com"><bdi dir="ltr">adig128@gmail.com</bdi></a> · <a href="tel:+972505892290"><bdi dir="ltr">+972-50-589-2290</bdi></a> · <a href="https://wa.me/972505892290" target="_blank" rel="noopener">וואטסאפ</a> · <a href="https://www.linkedin.com/in/adi-gorsky-6319bb14b/" target="_blank" rel="noopener">לינקדאין</a> · <a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></span>
   </footer>
   <script src="../js/app.js"></script>
 </body>
