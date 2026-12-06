@@ -528,7 +528,7 @@ html:active-view-transition-type(back) .next a[href="crm.html"] { view-transitio
 .faq summary:hover { color: var(--c1); }
 .faq details p { margin: 0 2px 16px; max-width: 72ch; }
 /* Faultwise's navy accent is too dark for small icons in dark mode: use the link blue there */
-.faq summary::after, .page-faultwise .contact-row .ci { color: var(--link); background: color-mix(in srgb, var(--link) 14%, transparent); }
+.page-faultwise .faq summary::after, .page-faultwise .contact-row .ci { color: var(--link); background: color-mix(in srgb, var(--link) 14%, transparent); }
 
 /* Faultwise: accuracy, speed and cost table */
 .bench { margin: 22px 0; }
