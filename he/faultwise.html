@@ -111,10 +111,11 @@
         <h2>כמה הוא מדויק?</h2>
         <p>אני לא רוצה שתסמכו על המילה שלי, אז אני מודדת. בפרויקט הדמו שלי הוא סיווג נכון את כל 23 הכישלונות. בבנצ'מרק קשה יותר, של 115 כישלונות שנוצרו כך שייראו כמו הסוג השני של הבעיה, הוא צדק בכולם כשהייתה לו גישה לקוד האפליקציה.</p>
         <p>לפני שאתם מתחייבים, אני מריצה אותו על כישלונות אמיתיים ועדכניים שלכם, ואנחנו משווים את ההכרעות שלו לאלה של הצוות שלכם. ככה תדעו איך הוא מתפקד על הטסטים שלכם, לא על שלי.</p>
+        <p class="choose-cta"><a class="btn" href="#getting-it">נסו אותו על הכישלונות שלכם</a></p>
       </section>
-      <section class="sheet contact-card">
+      <section class="sheet contact-card" id="getting-it">
         <h2>איך מקבלים אותו</h2>
-        <p>Faultwise הוא רישיון בהתקנה עצמית (self-hosted), כולל הליווי שלי בהטמעה על הטסטים שלכם. המחיר תלוי בגודל הצוות.</p>
+        <p>Faultwise הוא רישיון שנתי לכל צוות, בהתקנה עצמית (self-hosted), כולל הליווי שלי בהטמעה על הטסטים שלכם. המחיר תלוי בגודל הצוות. מתחילים בשיחת היכרות של 30 דקות, ללא עלות, ואז בהרצה על כישלונות עדכניים שלכם.</p>
         <div class="contact-list">
           <a class="contact-row" href="mailto:adig128@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>אימייל</small><b><bdi dir="ltr">adig128@gmail.com</bdi></b></span></a>
           <a class="contact-row" href="tel:+972505892290"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>טלפון</small><b><bdi dir="ltr">+972-50-589-2290</bdi></b></span></a>
@@ -129,6 +130,68 @@
         </p>
       </section>
     </div>
+
+    <section class="sheet bench" id="accuracy">
+      <h2>דיוק, מהירות ועלות לפי מודל</h2>
+      <p>נמדד על שני הבנצ'מרקים בפרויקט הפתוח AI QA Lab: סט בסיסי של 64 כישלונות, וסט קשה של 115 כישלונות שנבנו כדי להיראות כמו הסוג השני של הבעיה. "עם קוד" אומר ש-Faultwise יכול היה לקרוא את קוד האפליקציה. "טסט ושגיאה בלבד" אומר שהוא ראה רק את הטסט שנכשל ואת השגיאה.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">מודל</th><th scope="col">סט קשה, עם קוד</th><th scope="col">סט קשה, טסט ושגיאה בלבד</th><th scope="col">סט בסיסי, עם קוד</th><th scope="col">סט בסיסי, טסט ושגיאה בלבד</th><th scope="col">זמן לכל כישלון</th><th scope="col">עלות ל-1,000 כישלונות</th></tr>
+          </thead>
+          <tbody>
+            <tr class="best"><th scope="row">Claude Sonnet <span class="tag-best">הכי משתלם</span></th><td>100%</td><td>–</td><td>100%</td><td>–</td><td><bdi dir="ltr">~6 s</bdi></td><td><bdi dir="ltr">~$19</bdi></td></tr>
+            <tr><th scope="row">Claude Opus</th><td>100%</td><td>73%</td><td>100%</td><td>89%</td><td><bdi dir="ltr">~12 s</bdi></td><td><bdi dir="ltr">~$40</bdi></td></tr>
+            <tr><th scope="row">Claude Haiku</th><td><bdi dir="ltr">64%*</bdi></td><td>47%</td><td>75%</td><td>63%</td><td><bdi dir="ltr">~11 s</bdi></td><td><bdi dir="ltr">~$1.50</bdi></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-note">לילה טיפוסי עם 50 כישלונות עולה בערך <bdi dir="ltr">$1</bdi> בשימוש ב-AI עם Sonnet. הדיוק תלוי במודל שתבחרו, והוא משתפר מריצה לריצה על הפרויקט שלכם. <span>* Haiku מדלג על כישלונות שהוא לא בטוח לגביהם; כשהוא כן עונה בסט הקשה, הוא צודק ב-96% מהמקרים.</span></p>
+    </section>
+
+    <section class="sheet faq" id="faq">
+      <h2>שאלות שראשי צוותי QA שואלים</h2>
+      <details>
+        <summary>הקוד שלנו יכול להישאר בתוך החברה?</summary>
+        <p>כן. Faultwise מותקן אצלכם ורץ ב-CI שלכם. הוא עובד עם מודל מקומי, כך שהקוד ותוצאות הבדיקות לא צריכים לצאת מהחברה. אם תעדיפו, הוא עובד גם עם Claude או עם כל שירות תואם OpenAI.</p>
+      </details>
+      <details>
+        <summary>עם אילו פריימוורקים של בדיקות הוא עובד?</summary>
+        <p>עם כל מה שמייצר תוצאות Playwright או JUnit XML, וזה כמעט כל פריימוורק: בדיקות ווב, מובייל, דסקטופ ושרת. הוא הוכח בעבודה עם Playwright, pytest, JUnit 5, Go ו-‏.NET xUnit, על macOS, Linux ו-Windows. גם Cypress ו-TestNG יודעים לייצר JUnit XML; את זה מאמתים על הסביבה שלכם בפיילוט.</p>
+      </details>
+      <details>
+        <summary>הוא ישנה לנו טסטים לבד?</summary>
+        <p>לא. לטסט שבור הוא כותב גרסה מתוקנת ומריץ אותה שוב כדי להוכיח שהיא עוברת. מישהו מהצוות שלכם בודק את התיקון לפני שמשהו משתנה.</p>
+      </details>
+      <details>
+        <summary>הוא מזהה טסטים לא יציבים (flaky)?</summary>
+        <p>כן. Faultwise מזהה טסטים לא יציבים, כך שטסט שנכשל לילה אחד ועובר בלילה הבא מסומן כ-flaky ולא מדווח כבאג.</p>
+      </details>
+      <details>
+        <summary>הוא יכול לפתוח טיקטים ב-Jira ולשלוח עדכון ל-Slack?</summary>
+        <p>כן, לפי מה שהצוות שלכם צריך: הוא יכול לפתוח טיקטים ב-Jira לבאגים אמיתיים, לדלג על באגים שכבר פתוחים במקום לפתוח כפילויות, ולשלוח סיכום של כל ריצה ל-Slack.</p>
+      </details>
+      <details>
+        <summary>איך הטסטים המתוקנים מגיעים לקוד שלנו?</summary>
+        <p>כ-pull request, או כתיקייה של טסטים מתוקנים על המחשב שלכם, מה שהצוות מעדיף. בכל מקרה, מישהו מהצוות בודק אותם לפני שמשהו נכנס לקוד.</p>
+      </details>
+      <details>
+        <summary>ומה עם כישלונות שנובעים מהסביבה?</summary>
+        <p>הם מסומנים בנפרד מבאגים אמיתיים ומטסטים שבורים, כדי שאף אחד לא ירדוף אחרי באג שלא קיים.</p>
+      </details>
+      <details>
+        <summary>איפה הוא רץ?</summary>
+        <p>ב-CI שלכם, כפקודה או כ-GitHub Action, מיד אחרי שהבדיקות מסתיימות.</p>
+      </details>
+      <details>
+        <summary>איך נדע שהוא עובד על הטסטים שלנו?</summary>
+        <p>לפני שאתם מתחייבים, אני מריצה אותו על כישלונות עדכניים שלכם, ואנחנו משווים את ההכרעות שלו לאלה של הצוות שלכם, אחת אחת.</p>
+      </details>
+      <details>
+        <summary>איך עובד הרישוי?</summary>
+        <p>רישיון שנתי לכל צוות. אתם מקבלים רישיון להריץ את Faultwise על המערכות שלכם, לא את קוד המקור. המחיר תלוי בגודל הצוות.</p>
+      </details>
+    </section>
   </main>
 
   <footer class="wrap footer">

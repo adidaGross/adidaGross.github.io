@@ -516,3 +516,30 @@ html:active-view-transition-type(back) .next a[href="crm.html"] { view-transitio
   .name { display: flex; flex-direction: column; line-height: 1.2; }
   .name-sub, [dir="rtl"] .name-sub { margin: 2px 0 0; padding: 0; border: 0; font-size: 12px; }
 }
+
+/* Faultwise: questions QA leads ask */
+.faq { margin: 22px 0; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-of-type { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 2px; font: 600 17px var(--ui); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 500 18px/1 var(--ui); color: var(--c1); background: color-mix(in srgb, var(--c1) 12%, transparent); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--c1); }
+.faq details p { margin: 0 2px 16px; max-width: 72ch; }
+/* Faultwise's navy accent is too dark for small icons in dark mode: use the link blue there */
+.faq summary::after, .page-faultwise .contact-row .ci { color: var(--link); background: color-mix(in srgb, var(--link) 14%, transparent); }
+
+/* Faultwise: accuracy, speed and cost table */
+.bench { margin: 22px 0; }
+.table-wrap { overflow-x: auto; margin: 18px 0 6px; border: 1px solid var(--rule); border-radius: 12px; }
+.bench table { width: 100%; border-collapse: collapse; font: 15px/1.4 var(--ui); min-width: 720px; }
+.bench th, .bench td { padding: 11px 14px; text-align: start; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.bench thead th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: color-mix(in srgb, var(--soft) 70%, transparent); }
+.bench tbody tr:last-child > * { border-bottom: 0; }
+.bench tbody th { font-weight: 600; white-space: nowrap; }
+.bench td { font-variant-numeric: tabular-nums; }
+.bench tr.best > * { background: color-mix(in srgb, var(--green) 9%, transparent); }
+.tag-best { display: inline-block; margin-inline-start: 6px; font: 600 11px var(--ui); text-transform: uppercase; letter-spacing: .04em; color: var(--green); }
+.bench-note { font-size: 16px; color: var(--muted); }
+.bench-note span { display: block; margin-top: 6px; font-size: 14px; }

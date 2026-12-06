@@ -110,10 +110,11 @@
         <h2>How accurate is it?</h2>
         <p>I don't want you to take that on trust, so I measure it. On my demo project it classified all 23 failures correctly. In a harder benchmark of 115 generated failures designed to look like the other kind of problem, it got every one right when it could read the application code.</p>
         <p>Before you commit, I run it on your own recent failures and we compare its verdicts with your team's. Then you know how it does on your tests, not mine.</p>
+        <p class="choose-cta"><a class="btn" href="#getting-it">Try it on your own failures</a></p>
       </section>
-      <section class="sheet contact-card">
+      <section class="sheet contact-card" id="getting-it">
         <h2>Getting it</h2>
-        <p>Faultwise is a self-hosted license with my help setting it up on your tests. The price depends on the size of your team.</p>
+        <p>Faultwise is a yearly, self-hosted license per team, with my help setting it up on your tests. The price depends on the size of your team. It starts with a free 30-minute call, then a run on your own recent failures.</p>
         <div class="contact-list">
           <a class="contact-row" href="mailto:adig128@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>adig128@gmail.com</b></span></a>
           <a class="contact-row" href="tel:+972505892290"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Phone</small><b>+972-50-589-2290</b></span></a>
@@ -128,6 +129,68 @@
         </p>
       </section>
     </div>
+
+    <section class="sheet bench" id="accuracy">
+      <h2>Accuracy, speed and cost by model</h2>
+      <p>Measured on the two benchmarks in the open AI QA Lab project: a basic set of 64 failures, and a hard set of 115 failures built to look like the other kind of problem. "With code" means Faultwise could read the application code. "Test and error only" means it saw just the failing test and its error.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Hard set, with code</th><th scope="col">Hard set, test and error only</th><th scope="col">Basic set, with code</th><th scope="col">Basic set, test and error only</th><th scope="col">Time per failure</th><th scope="col">Cost per 1,000 failures</th></tr>
+          </thead>
+          <tbody>
+            <tr class="best"><th scope="row">Claude Sonnet <span class="tag-best">best value</span></th><td>100%</td><td>–</td><td>100%</td><td>–</td><td>~6 s</td><td>~$19</td></tr>
+            <tr><th scope="row">Claude Opus</th><td>100%</td><td>73%</td><td>100%</td><td>89%</td><td>~12 s</td><td>~$40</td></tr>
+            <tr><th scope="row">Claude Haiku</th><td>64%*</td><td>47%</td><td>75%</td><td>63%</td><td>~11 s</td><td>~$1.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-note">A typical night with 50 failures costs about $1 in AI usage with Sonnet. Accuracy depends on the model you choose, and it improves from run to run on your project. <span>* Haiku skips failures it isn't sure about; when it does answer on the hard set, it's right 96% of the time.</span></p>
+    </section>
+
+    <section class="sheet faq" id="faq">
+      <h2>Questions QA leads ask</h2>
+      <details>
+        <summary>Can our code stay inside the company?</summary>
+        <p>Yes. Faultwise is self-hosted and runs in your own CI. It works with a local model, so your code and test results don't have to leave the company. If you prefer, it also works with Claude or any OpenAI-compatible service.</p>
+      </details>
+      <details>
+        <summary>Which test frameworks does it work with?</summary>
+        <p>Anything that writes Playwright results or JUnit XML, which covers almost every framework: web, mobile, desktop and server tests. It has been shown working on Playwright, pytest, JUnit 5, Go and .NET xUnit, on macOS, Linux and Windows. Cypress and TestNG can write JUnit XML as well; we confirm it on your setup during the pilot.</p>
+      </details>
+      <details>
+        <summary>Will it change our tests on its own?</summary>
+        <p>No. For a broken test it writes a corrected version and runs it again to prove it passes. A person on your team reviews it before anything changes.</p>
+      </details>
+      <details>
+        <summary>Does it catch flaky tests?</summary>
+        <p>Yes. Faultwise detects flaky tests, so a test that fails one night and passes the next is flagged as flaky instead of being reported as a bug.</p>
+      </details>
+      <details>
+        <summary>Can it open Jira tickets and post to Slack?</summary>
+        <p>Yes, depending on what your team needs: it can open Jira tickets for real bugs, skip bugs that are already open instead of filing duplicates, and post a summary of each run to Slack.</p>
+      </details>
+      <details>
+        <summary>How do repaired tests reach our code?</summary>
+        <p>As a pull request, or as a folder of corrected tests on your machine, whichever your team prefers. Either way, a person reviews them before anything is merged.</p>
+      </details>
+      <details>
+        <summary>What about failures caused by the environment?</summary>
+        <p>They're called out separately from real bugs and broken tests, so nobody chases a bug that isn't there.</p>
+      </details>
+      <details>
+        <summary>Where does it run?</summary>
+        <p>In your own CI, as a command or a GitHub Action, right after your tests finish.</p>
+      </details>
+      <details>
+        <summary>How do we know it works on our tests?</summary>
+        <p>Before you commit, I run it on your own recent failures and we compare its verdicts with your team's, one by one.</p>
+      </details>
+      <details>
+        <summary>How is it licensed?</summary>
+        <p>A yearly license per team. You get a license to run Faultwise on your own systems, not the source code. The price depends on the size of your team.</p>
+      </details>
+    </section>
   </main>
 
   <footer class="wrap footer">
