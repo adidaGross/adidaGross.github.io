@@ -612,3 +612,4 @@ html:active-view-transition-type(back) .next a[href="crm.html"] { view-transitio
 .consent input { width: 18px !important; height: 18px; margin: 1px 0 0; padding: 0; flex: none; accent-color: var(--c1); }
 .consent a { color: var(--link); }
 .contact-form.sent .consent { display: none !important; }
+.contact-form .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }

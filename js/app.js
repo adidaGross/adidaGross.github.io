@@ -566,6 +566,16 @@ document.querySelectorAll(".lang-switch").forEach((a) => a.addEventListener("cli
 document.querySelectorAll(".contact-form").forEach((form) => {
   const status = form.querySelector(".form-status");
   const btn = form.querySelector("button[type=submit]");
+  // Send stays off until the privacy box is ticked
+  const consent = form.privacy_consent;
+  const sync = () => {
+    btn.disabled = !consent.checked;
+    consent.setCustomValidity(consent.checked ? "" : tr("Please tick the box to agree to the privacy policy.", "יש לסמן את התיבה כדי לאשר את מדיניות הפרטיות."));
+    form.classList.toggle("needs-consent", !consent.checked);
+  };
+  consent.addEventListener("change", sync);
+  form.addEventListener("reset", () => setTimeout(sync));
+  sync();
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (form.botcheck && form.botcheck.checked) return;
@@ -593,8 +603,8 @@ document.querySelectorAll(".contact-form").forEach((form) => {
       status.className = "form-status err";
     } finally {
       status.hidden = false;
-      btn.disabled = false;
       btn.textContent = label;
+      sync();
     }
   });
 });
